@@ -105,8 +105,11 @@ int main()
             picocalc_shell_exit();
             break;
         case KEY_F5:
-            audio_play_song_blocking(&why_cant_we_be_friends_song); // Play the "Why Can't We Be Friends?" song before exiting
             reset_usb_boot(0, 0);
+            break;
+
+        case KEY_F3:
+            audio_play_song_blocking(&low_rider_hook_song); // Play the "Why Can't We Be Friends?" song before exiting
             break;
         default:
             break; // Ignore any unmapped keys
