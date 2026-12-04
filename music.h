@@ -45,6 +45,38 @@ const audio_song_t low_rider_song = {
     .description = "Low Rider - War"
 };
 
+// The harmonica hook from "Low Rider" by War (~140 BPM)
+// Left channel: Harmonica Hook Melody
+// Right channel: Harmonica Hook Harmony
+const audio_note_t low_rider_hook_notes[] = {
+    // Call
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_C4, PITCH_E4,   NOTE_EIGHTH_120BPM  },
+    { PITCH_D4, PITCH_F4,   NOTE_EIGHTH_120BPM  },
+    { SILENCE,  SILENCE,    NOTE_WHOLE_120BPM   }, // REST
+    
+    // Response
+    { PITCH_G3, PITCH_B3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_C3, PITCH_E3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_B3, PITCH_D3,   NOTE_EIGHTH_120BPM  },
+    { PITCH_G3, PITCH_B3,   NOTE_EIGHTH_120BPM  },
+    { SILENCE,  SILENCE,    NOTE_WHOLE_120BPM   }, // REST
+
+    // End-of-song sentinel for audio_play_song_blocking()
+    { SILENCE,   SILENCE,   0 }
+};
+
+const audio_song_t low_rider_hook_song = {
+    .name = "lowriderhook",
+    .notes = low_rider_hook_notes,
+    .description = "Low Rider Harmonica Hook - War"
+};
+
 // "Why Can't We Be Friends?" by War (~120 BPM, Key of C Major)
 // Left channel: Bouncing reggae/funk bassline (Octave 3)
 // Right channel: Main vocal & horn hook (Octave 4 & 5)
