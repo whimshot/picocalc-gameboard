@@ -97,5 +97,7 @@ void render_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
 void redraw_board(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE]);
 void select_square(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE], int r, int c);
 void remove_piece(int r, int c);
+int get_piece(uint8_t (*b)[BOARD_SIZE][BOARD_SIZE], int r, int c);
+
 
 #endif
