@@ -19,6 +19,7 @@
 #include "onboard_led.h"
 #include "picocalc.h"
 #include "southbridge.h"
+#include "colors.h"
 
 
 // --- Constants / Macros ---
