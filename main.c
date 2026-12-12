@@ -109,7 +109,7 @@ int main()
             break;
 
         case KEY_F3:
-            audio_play_song_blocking(&low_rider_hook_song); // Play the "Why Can't We Be Friends?" song before exiting
+            audio_play_song_blocking(&low_rider_hook); // Play the "Why Can't We Be Friends?" song before exiting
             break;
         default:
             break; // Ignore any unmapped keys
