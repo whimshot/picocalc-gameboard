@@ -201,6 +201,26 @@ int erase_little_ship(Ship *ship)
     }
 }
 
+void update_grid(Ship *ship, Ship *grid[][10], int rows)
+{
+    int bow_row = ship->row;
+    int bow_column = ship->column;
+
+    for (int i = 0; i < ship->size; i++)
+    {
+        if (ship->orientation == HORIZONTAL)
+        {
+            bow_column += i;
+            grid[bow_row][bow_column] = ship;
+        }
+        else
+        {
+            bow_row += i;
+            grid[bow_row][bow_column] = ship;
+        }
+    }
+}
+
 void place_ship(Ship *ship, int row_delta, int column_delta)
 {
     int old_row = ship->row;
@@ -359,10 +379,13 @@ void main_panel(void)
     }
 }
 
-void status_grid(void)
+void status_grid(Ship *grid[][10], int rows)
 {
     int j = 100;
     int l = 81;
+
+    lcd_solid_rectangle(GAMEBOARD_BLACK, 0, 100, 81, 81);
+
     for (int i = 0; i <= 80; i += 8)
     {
         lcd_solid_rectangle(DEFAULT_COLOR, i, j, 1, l); // vertical lines
@@ -372,11 +395,20 @@ void status_grid(void)
         lcd_solid_rectangle(DEFAULT_COLOR, 0, i, l, 1); // horizontal lines
     }
 
-    // lcd_solid_rectangle(CARRIER_COLOR, 1, 1, 7, 7);
-    // lcd_solid_rectangle(BATTLESHIP_COLOR, 17, 1, 7, 7);
-    // lcd_solid_rectangle(CRUISER_COLOR, 9, 9, 7, 7);
-    // lcd_solid_rectangle(SUBMARINE_COLOR, 1, 17, 7, 7);
-    // lcd_solid_rectangle(DESTROYER_COLOR, 17, 17, 7, 7);
+    for (int i = 0; i < 10; i++)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            if (grid[i][j] != NULL)
+            {
+                int row = i * 8 + 101;
+                int column = j * 8 + 1;
+                printf("(%d, %d, %d, %d)\n",i , j, row, column);
+
+                lcd_solid_rectangle(grid[i][j]->color, column, row, 7, 7);
+            }
+        }
+    }
 }
 
 void status_panel(void)
@@ -424,29 +456,29 @@ int draw_battleship_board()
     // Row10 *player_ship_grid = create_matrix(10);
     // Row10 *player_shot_grid = create_matrix(10);
 
-    Ship *opponent_ship_grid[10][10];
-    int *opponent_shot_grid[10][10];
-    Ship *player_ship_grid[10][10];
-    int *player_shot_grid[10][10];
+    Ship *opponent_ship_grid[10][10] = {NULL};
+    int *opponent_shot_grid[10][10] = {0};
+    Ship *player_ship_grid[10][10] = {NULL};
+    int *player_shot_grid[10][10] = {0};
 
-    for (int i = 0; i < 10; i++)
-    {
-        for (int j = 0; j < 10; j++)
-        {
-            opponent_ship_grid[i][j] = malloc(sizeof(Ship));
-            opponent_ship_grid[i][j] = NULL;
-            opponent_shot_grid[i][j] = malloc(sizeof(int));
-            opponent_shot_grid[i][j] = 0;
-            player_ship_grid[i][j] = malloc(sizeof(Ship));
-            player_ship_grid[i][j] = NULL;
-            player_shot_grid[i][j] = malloc(sizeof(int));
-            player_shot_grid[i][j] = 0;
-        }
-    }
+    // for (int i = 0; i < 10; i++)
+    // {
+    //     for (int j = 0; j < 10; j++)
+    //     {
+    //         opponent_ship_grid[i][j] = malloc(sizeof(Ship));
+    //         opponent_ship_grid[i][j] = NULL;
+    //         opponent_shot_grid[i][j] = malloc(sizeof(int));
+    //         opponent_shot_grid[i][j] = 0;
+    //         player_ship_grid[i][j] = malloc(sizeof(Ship));
+    //         player_ship_grid[i][j] = NULL;
+    //         player_shot_grid[i][j] = malloc(sizeof(int));
+    //         player_shot_grid[i][j] = 0;
+    //     }
+    // }
 
     init_ships(player_ships, 5);
 
-    status_grid();
+    status_grid(player_ship_grid, 10);
     main_grid();
 
     status_panel();
@@ -457,7 +489,8 @@ int draw_battleship_board()
     place_ship(&player_ships[0], 0, 0);
 
     int ship_index = 0;
-    while (true)
+    bool placed = false;
+    while (!placed)
     {
         uint8_t key = (uint8_t)keyboard_get_key(); // Wait for and read the next key press
 
@@ -470,10 +503,12 @@ int draw_battleship_board()
         // Place a piece at the current selector position and switch turns
         case KEY_RETURN:
         case KEY_ENTER:
+            update_grid(&player_ships[ship_index], player_ship_grid, 10);
             ship_index++;
             if (ship_index >= 5)
             {
-                return 0;
+                placed = true;
+                break;
             }
             else
             {
@@ -523,4 +558,6 @@ int draw_battleship_board()
             break;
         }
     }
+
+    status_grid(player_ship_grid, 10);
 }

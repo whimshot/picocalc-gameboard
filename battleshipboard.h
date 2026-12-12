@@ -55,7 +55,7 @@ Row10 *create_matrix(int rows);
 Ship create_ship(ShipType type);
 void main_grid(void);
 void main_panel(void);
-void status_grid(void);
+void status_grid(Ship *grid[][10], int rows);
 void status_panel(void);
 void draw_battleship_selector(int row, int column);
 void erase_battleship_selector(int row, int column);
